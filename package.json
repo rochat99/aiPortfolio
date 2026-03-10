@@ -1,0 +1,25 @@
+{
+  "name": "aiportfolio",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "lite-server --baseDir=."
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rochat99/aiPortfolio.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/rochat99/aiPortfolio/issues"
+  },
+  "homepage": "https://github.com/rochat99/aiPortfolio#readme",
+  "devDependencies": {
+    "lite-server": "^2.6.1"
+  }
+}
