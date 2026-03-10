@@ -1,107 +1,107 @@
-/* ============================================
-   ALEX RIVERA — PORTFOLIO
-   main.js
-   ============================================ */
+/* =====================================================
+   Alex Rivera Portfolio — main.js
+   ===================================================== */
 
-/* ─── SMOOTH SCROLL (anchor fallback) ──────── */
-document.querySelectorAll('a[href^="#"]').forEach(link => {
-  link.addEventListener('click', e => {
-    const target = document.querySelector(link.getAttribute('href'));
-    if (target) {
-      e.preventDefault();
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+/* ── 1. CURSOR GLOW ── */
+const cursorGlow = document.getElementById('cursorGlow');
 
-      // Close mobile menu on link click
-      navLinks.classList.remove('open');
-      navToggle.classList.remove('open');
-    }
-  });
+document.addEventListener('mousemove', (e) => {
+  cursorGlow.style.left = e.clientX + 'px';
+  cursorGlow.style.top  = e.clientY + 'px';
 });
 
-/* ─── NAV SCROLL EFFECT ─────────────────────── */
-const nav = document.getElementById('nav');
+document.addEventListener('mouseleave', () => { cursorGlow.style.opacity = '0'; });
+document.addEventListener('mouseenter', () => { cursorGlow.style.opacity = '1'; });
+
+/* ── 2. GLASSMORPHISM NAVBAR ON SCROLL ── */
+const navbar = document.getElementById('navbar');
 
 window.addEventListener('scroll', () => {
   if (window.scrollY > 40) {
-    nav.classList.add('scrolled');
+    navbar.classList.add('scrolled');
   } else {
-    nav.classList.remove('scrolled');
+    navbar.classList.remove('scrolled');
   }
 }, { passive: true });
 
-/* ─── MOBILE NAV TOGGLE ─────────────────────── */
-const navToggle = document.getElementById('navToggle');
-const navLinks  = document.querySelector('.nav__links');
+/* ── 3. MOBILE MENU TOGGLE ── */
+const navToggle   = document.getElementById('navToggle');
+const mobileMenu  = document.getElementById('mobileMenu');
+const mobileLinks = document.querySelectorAll('.mobile-link');
+
+function closeMobileMenu() {
+  navToggle.classList.remove('open');
+  mobileMenu.classList.remove('open');
+  mobileMenu.setAttribute('aria-hidden', 'true');
+  navToggle.setAttribute('aria-expanded', 'false');
+}
 
 navToggle.addEventListener('click', () => {
-  navToggle.classList.toggle('open');
-  navLinks.classList.toggle('open');
+  const isOpen = navToggle.classList.toggle('open');
+  mobileMenu.classList.toggle('open', isOpen);
+  mobileMenu.setAttribute('aria-hidden', String(!isOpen));
+  navToggle.setAttribute('aria-expanded', String(isOpen));
 });
 
-/* ─── SCROLL FADE-IN (Intersection Observer) ── */
-const fadeEls = document.querySelectorAll('.fade-in');
+mobileLinks.forEach(link => link.addEventListener('click', closeMobileMenu));
 
-const fadeObserver = new IntersectionObserver((entries) => {
+/* ── 4. SCROLL REVEAL (Intersection Observer) ── */
+const revealElements = document.querySelectorAll('.reveal');
+
+const revealObserver = new IntersectionObserver((entries) => {
   entries.forEach((entry, i) => {
     if (entry.isIntersecting) {
-      // Stagger sibling cards
-      const siblings = entry.target.parentElement.querySelectorAll('.fade-in');
-      let delay = 0;
-      siblings.forEach((sib, idx) => {
-        if (sib === entry.target) delay = idx * 80;
+      // Stagger items in the same parent
+      const siblings = entry.target.parentElement.querySelectorAll('.reveal:not(.visible)');
+      siblings.forEach((el, index) => {
+        if (el === entry.target) {
+          setTimeout(() => el.classList.add('visible'), index * 80);
+        }
       });
-
-      setTimeout(() => {
-        entry.target.classList.add('visible');
-      }, delay);
-
-      fadeObserver.unobserve(entry.target);
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
     }
   });
 }, {
-  threshold: 0.1,
-  rootMargin: '0px 0px -60px 0px'
+  threshold: 0.12,
+  rootMargin: '0px 0px -40px 0px'
 });
 
-fadeEls.forEach(el => fadeObserver.observe(el));
+revealElements.forEach(el => revealObserver.observe(el));
 
-/* ─── CARD TILT ON HOVER ─────────────────────── */
-document.querySelectorAll('.card').forEach(card => {
-  card.addEventListener('mousemove', e => {
-    const rect   = card.getBoundingClientRect();
-    const cx     = rect.left + rect.width  / 2;
-    const cy     = rect.top  + rect.height / 2;
-    const dx     = (e.clientX - cx) / (rect.width  / 2);
-    const dy     = (e.clientY - cy) / (rect.height / 2);
-    const rotX   = dy * -4;   // degrees
-    const rotY   = dx *  4;
-
-    card.style.transform = `translateY(-6px) perspective(800px) rotateX(${rotX}deg) rotateY(${rotY}deg)`;
-  });
-
-  card.addEventListener('mouseleave', () => {
-    card.style.transform = '';
-  });
-});
-
-/* ─── SKILL CARD STAGGER ─────────────────────── */
-const skillObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      const cards = document.querySelectorAll('.skill-card');
-      cards.forEach((card, i) => {
-        setTimeout(() => card.classList.add('visible'), i * 60);
-      });
-      skillObserver.disconnect();
+/* ── 5. SMOOTH SCROLL FOR NAV LINKS ── */
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function (e) {
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   });
-}, { threshold: 0.15 });
+});
 
-const skillsSection = document.getElementById('skills');
-if (skillsSection) skillObserver.observe(skillsSection);
+/* ── 6. HERO REVEAL ON LOAD ── */
+window.addEventListener('load', () => {
+  const heroReveals = document.querySelectorAll('.hero .reveal');
+  heroReveals.forEach((el, i) => {
+    setTimeout(() => el.classList.add('visible'), 200 + i * 120);
+  });
+});
 
-/* ─── HERO NAME GLITCH ON LOAD ───────────────── */
-const nameLines = document.querySelectorAll('.hero__name-line');
-nameLines.forEach((line, i) => {
-  line.style.animationDelay = `${0.2 + i * 0.12}s`;
+/* ── 7. SKILL TAG — RIPPLE ON HOVER ── */
+document.querySelectorAll('.skill-tag').forEach(tag => {
+  tag.addEventListener('mouseover', function () {
+    this.style.setProperty('--ripple-scale', '1');
+  });
+});
+
+/* ── 8. PROJECT CARD — KEYBOARD ACCESSIBILITY ── */
+document.querySelectorAll('.project-card').forEach(card => {
+  card.setAttribute('tabindex', '0');
+  card.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      const link = card.querySelector('.card-link-btn');
+      if (link) link.click();
+    }
+  });
 });

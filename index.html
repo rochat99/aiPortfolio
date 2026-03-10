@@ -6,269 +6,265 @@
   <title>Alex Rivera — Designer & Animator</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
 
-  <!-- NAV -->
-  <nav class="nav" id="nav">
-    <a href="#hero" class="nav__logo">AR</a>
-    <ul class="nav__links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#work">Work</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <button class="nav__toggle" id="navToggle" aria-label="Toggle menu">
-      <span></span><span></span><span></span>
-    </button>
-  </nav>
+  <!-- Cursor Glow -->
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <!-- Noise Overlay -->
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo" aria-label="Alex Rivera home">AR</a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#work">Work</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+      <a href="#about" class="mobile-link">About</a>
+      <a href="#work" class="mobile-link">Work</a>
+      <a href="#skills" class="mobile-link">Skills</a>
+      <a href="#contact" class="mobile-link">Contact</a>
+    </div>
+  </header>
 
   <main>
 
-    <!-- HERO -->
-    <section class="hero" id="hero">
-      <div class="hero__noise"></div>
-      <div class="hero__orb hero__orb--1"></div>
-      <div class="hero__orb hero__orb--2"></div>
-      <div class="hero__orb hero__orb--3"></div>
+    <!-- ===================== HERO ===================== -->
+    <section class="hero" id="hero" aria-label="Introduction">
+      <div class="hero-bg-grid" aria-hidden="true"></div>
 
-      <div class="hero__content">
-        <div class="hero__badge">Available for work</div>
-        <h1 class="hero__name">
-          <span class="hero__name-line" data-text="Alex">Alex</span>
-          <span class="hero__name-line hero__name-line--indent" data-text="Rivera">Rivera</span>
+      <div class="hero-orb orb-1" aria-hidden="true"></div>
+      <div class="hero-orb orb-2" aria-hidden="true"></div>
+
+      <div class="hero-content">
+        <p class="hero-eyebrow reveal">Interactive Design &amp; Animation</p>
+        <h1 class="hero-name reveal">
+          <span class="line">Alex</span>
+          <span class="line accent-stroke">Rivera</span>
         </h1>
-        <p class="hero__tagline">Designer.&nbsp; Animator.&nbsp; Creative Thinker.</p>
-        <div class="hero__cta">
-          <a href="#work" class="btn btn--primary">View My Work</a>
-          <a href="#contact" class="btn btn--ghost">Get In Touch</a>
+        <p class="hero-tagline reveal">Designer. Animator. Creative Thinker.</p>
+        <div class="hero-cta reveal">
+          <a href="#work" class="btn btn-primary">View My Work</a>
+          <a href="#contact" class="btn btn-ghost">Get In Touch</a>
         </div>
       </div>
 
-      <div class="hero__scroll">
+      <div class="hero-scroll-hint" aria-hidden="true">
         <span>Scroll</span>
-        <div class="hero__scroll-line"></div>
+        <div class="scroll-line"></div>
       </div>
     </section>
 
-    <!-- ABOUT -->
-    <section class="about section" id="about">
+    <!-- ===================== ABOUT ===================== -->
+    <section class="about section" id="about" aria-label="About me">
       <div class="container">
-        <div class="section__label fade-in">About Me</div>
-        <div class="about__grid">
-          <div class="about__image-wrap fade-in">
-            <div class="about__image-frame">
-              <img src="https://placehold.co/480x560/1e293b/6366f1?text=Alex+Rivera" alt="Alex Rivera" class="about__image" />
+        <div class="about-grid">
+
+          <div class="about-image-wrap reveal">
+            <div class="about-img-frame">
+              <img
+                src="https://placehold.co/520x640/111827/6366f1?text=Alex+Rivera"
+                alt="Portrait of Alex Rivera"
+                class="about-img"
+                loading="lazy"
+              />
+              <div class="about-img-deco" aria-hidden="true"></div>
             </div>
-            <div class="about__image-accent"></div>
+            <div class="about-badge" aria-hidden="true">
+              <span class="badge-icon">✦</span>
+              <span>Available for Work</span>
+            </div>
           </div>
-          <div class="about__text fade-in">
-            <h2 class="section__heading">Crafting stories through design & motion</h2>
-            <p class="about__bio">
+
+          <div class="about-text">
+            <p class="section-label reveal">Who I Am</p>
+            <h2 class="section-heading reveal">
+              Crafting stories<br/>through motion &amp;<br/>interaction.
+            </h2>
+            <p class="about-bio reveal">
               I'm a multidisciplinary designer who loves bringing ideas to life through motion, interaction, and visual storytelling. Currently finishing my diploma in Interactive Design and Animation.
             </p>
-            <p class="about__bio">
-              My work lives at the intersection of art and technology — from brand identities and motion reels to interactive UI concepts and 3D character design.
-            </p>
-            <div class="about__stats">
-              <div class="about__stat">
-                <span class="about__stat-number">6+</span>
-                <span class="about__stat-label">Projects</span>
+            <div class="about-stats reveal">
+              <div class="stat">
+                <span class="stat-num">12+</span>
+                <span class="stat-label">Projects Completed</span>
               </div>
-              <div class="about__stat">
-                <span class="about__stat-number">7</span>
-                <span class="about__stat-label">Tools</span>
+              <div class="stat">
+                <span class="stat-num">3+</span>
+                <span class="stat-label">Years of Design</span>
               </div>
-              <div class="about__stat">
-                <span class="about__stat-number">2</span>
-                <span class="about__stat-label">Years Studying</span>
+              <div class="stat">
+                <span class="stat-num">7</span>
+                <span class="stat-label">Tools Mastered</span>
               </div>
             </div>
-            <a href="#work" class="btn btn--primary">See My Projects</a>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- WORK -->
-    <section class="work section" id="work">
-      <div class="container">
-        <div class="section__label fade-in">Selected Work</div>
-        <h2 class="section__heading fade-in">Projects that push <em>boundaries</em></h2>
-
-        <div class="work__grid">
-
-          <article class="card card--large fade-in">
-            <div class="card__image-wrap">
-              <img src="https://placehold.co/800x500/1e293b/6366f1?text=Brand+Identity" alt="Brand Identity — Cafe Luna" class="card__image" />
-              <div class="card__overlay">
-                <a href="#" class="card__link">View Project →</a>
-              </div>
-            </div>
-            <div class="card__body">
-              <span class="card__tag">Branding</span>
-              <h3 class="card__title">Brand Identity — Cafe Luna</h3>
-              <p class="card__desc">Complete visual identity system for an artisan coffee brand, from logo to packaging.</p>
-            </div>
-          </article>
-
-          <article class="card fade-in">
-            <div class="card__image-wrap">
-              <img src="https://placehold.co/600x400/1e293b/818cf8?text=Motion+Reel" alt="Motion Reel 2025" class="card__image" />
-              <div class="card__overlay">
-                <a href="#" class="card__link">View Project →</a>
-              </div>
-            </div>
-            <div class="card__body">
-              <span class="card__tag">Motion</span>
-              <h3 class="card__title">Motion Reel 2025</h3>
-              <p class="card__desc">A curated showcase of motion graphics and animation work from the past year.</p>
-            </div>
-          </article>
-
-          <article class="card fade-in">
-            <div class="card__image-wrap">
-              <img src="https://placehold.co/600x400/1e293b/6366f1?text=Fitness+App+UI" alt="UI Concept — Fitness App" class="card__image" />
-              <div class="card__overlay">
-                <a href="#" class="card__link">View Project →</a>
-              </div>
-            </div>
-            <div class="card__body">
-              <span class="card__tag">UI/UX</span>
-              <h3 class="card__title">UI Concept — Fitness App</h3>
-              <p class="card__desc">A sleek, data-forward fitness tracking app concept built in Figma.</p>
-            </div>
-          </article>
-
-          <article class="card fade-in">
-            <div class="card__image-wrap">
-              <img src="https://placehold.co/600x400/1e293b/818cf8?text=3D+Character" alt="3D Character Design" class="card__image" />
-              <div class="card__overlay">
-                <a href="#" class="card__link">View Project →</a>
-              </div>
-            </div>
-            <div class="card__body">
-              <span class="card__tag">3D / Blender</span>
-              <h3 class="card__title">3D Character Design</h3>
-              <p class="card__desc">Original character modeled, rigged, and rendered in Blender for a game concept.</p>
-            </div>
-          </article>
-
-          <article class="card fade-in">
-            <div class="card__image-wrap">
-              <img src="https://placehold.co/600x400/1e293b/6366f1?text=Poster+Series" alt="Event Poster Series" class="card__image" />
-              <div class="card__overlay">
-                <a href="#" class="card__link">View Project →</a>
-              </div>
-            </div>
-            <div class="card__body">
-              <span class="card__tag">Print</span>
-              <h3 class="card__title">Event Poster Series</h3>
-              <p class="card__desc">A typographic poster series for a local music festival with bold editorial design.</p>
-            </div>
-          </article>
-
-          <article class="card fade-in">
-            <div class="card__image-wrap">
-              <img src="https://placehold.co/600x400/1e293b/818cf8?text=Interactive+Infographic" alt="Interactive Infographic" class="card__image" />
-              <div class="card__overlay">
-                <a href="#" class="card__link">View Project →</a>
-              </div>
-            </div>
-            <div class="card__body">
-              <span class="card__tag">Interactive</span>
-              <h3 class="card__title">Interactive Infographic</h3>
-              <p class="card__desc">An animated, web-based infographic exploring climate data with scroll interactions.</p>
-            </div>
-          </article>
 
         </div>
       </div>
     </section>
 
-    <!-- SKILLS -->
-    <section class="skills section" id="skills">
+    <!-- ===================== WORK ===================== -->
+    <section class="work section" id="work" aria-label="Projects">
       <div class="container">
-        <div class="section__label fade-in">Toolkit</div>
-        <h2 class="section__heading fade-in">Tools I work with</h2>
+        <div class="section-header reveal">
+          <p class="section-label">Selected Work</p>
+          <h2 class="section-heading">Projects that<br/>push boundaries.</h2>
+        </div>
 
-        <div class="skills__grid">
-          <div class="skill-card fade-in">
-            <div class="skill-card__icon">
-              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 12a4 4 0 1 0 8 0 4 4 0 0 0-8 0Z" fill="currentColor" opacity=".4"/><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2Zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16Z" fill="currentColor"/></svg>
+        <div class="projects-grid">
+
+          <article class="project-card card-large reveal" aria-label="Brand Identity — Cafe Luna">
+            <div class="card-img-wrap">
+              <img src="https://placehold.co/800x520/1e1b4b/818cf8?text=Cafe+Luna" alt="Brand Identity — Cafe Luna project" loading="lazy" />
+              <div class="card-overlay">
+                <span class="card-tag">Branding</span>
+                <a href="#" class="card-link-btn" aria-label="View Cafe Luna project">View Project ↗</a>
+              </div>
             </div>
-            <span class="skill-card__name">Figma</span>
-            <span class="skill-card__level">UI/UX Design</span>
+            <div class="card-info">
+              <h3 class="card-title">Brand Identity — Cafe Luna</h3>
+              <p class="card-desc">Full brand system including logo, typography, and collateral design for an artisan coffee brand.</p>
+            </div>
+          </article>
+
+          <article class="project-card reveal" aria-label="Motion Reel 2025">
+            <div class="card-img-wrap">
+              <img src="https://placehold.co/600x400/0f172a/6366f1?text=Motion+Reel" alt="Motion Reel 2025 project" loading="lazy" />
+              <div class="card-overlay">
+                <span class="card-tag">Motion</span>
+                <a href="#" class="card-link-btn" aria-label="View Motion Reel project">View Project ↗</a>
+              </div>
+            </div>
+            <div class="card-info">
+              <h3 class="card-title">Motion Reel 2025</h3>
+              <p class="card-desc">A curated showcase of motion graphics and animation work from 2025.</p>
+            </div>
+          </article>
+
+          <article class="project-card reveal" aria-label="UI Concept — Fitness App">
+            <div class="card-img-wrap">
+              <img src="https://placehold.co/600x400/0c1a2e/6366f1?text=Fitness+App" alt="UI Concept — Fitness App project" loading="lazy" />
+              <div class="card-overlay">
+                <span class="card-tag">UI/UX</span>
+                <a href="#" class="card-link-btn" aria-label="View Fitness App project">View Project ↗</a>
+              </div>
+            </div>
+            <div class="card-info">
+              <h3 class="card-title">UI Concept — Fitness App</h3>
+              <p class="card-desc">A sleek fitness tracking app concept focused on clarity, habit-building, and delight.</p>
+            </div>
+          </article>
+
+          <article class="project-card reveal" aria-label="3D Character Design">
+            <div class="card-img-wrap">
+              <img src="https://placehold.co/600x400/111827/a78bfa?text=3D+Character" alt="3D Character Design project" loading="lazy" />
+              <div class="card-overlay">
+                <span class="card-tag">3D / Blender</span>
+                <a href="#" class="card-link-btn" aria-label="View 3D Character Design project">View Project ↗</a>
+              </div>
+            </div>
+            <div class="card-info">
+              <h3 class="card-title">3D Character Design</h3>
+              <p class="card-desc">Original character sculpted, rigged, and rendered in Blender for a personal animation project.</p>
+            </div>
+          </article>
+
+          <article class="project-card reveal" aria-label="Event Poster Series">
+            <div class="card-img-wrap">
+              <img src="https://placehold.co/600x400/12101e/818cf8?text=Poster+Series" alt="Event Poster Series project" loading="lazy" />
+              <div class="card-overlay">
+                <span class="card-tag">Print</span>
+                <a href="#" class="card-link-btn" aria-label="View Poster Series project">View Project ↗</a>
+              </div>
+            </div>
+            <div class="card-info">
+              <h3 class="card-title">Event Poster Series</h3>
+              <p class="card-desc">A bold typographic poster series for a conceptual music festival brand.</p>
+            </div>
+          </article>
+
+          <article class="project-card reveal" aria-label="Interactive Infographic">
+            <div class="card-img-wrap">
+              <img src="https://placehold.co/600x400/0f1f2e/6366f1?text=Infographic" alt="Interactive Infographic project" loading="lazy" />
+              <div class="card-overlay">
+                <span class="card-tag">Interactive</span>
+                <a href="#" class="card-link-btn" aria-label="View Interactive Infographic project">View Project ↗</a>
+              </div>
+            </div>
+            <div class="card-info">
+              <h3 class="card-title">Interactive Infographic</h3>
+              <p class="card-desc">Data-driven interactive infographic exploring global design trends — built with HTML and CSS.</p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SKILLS ===================== -->
+    <section class="skills section" id="skills" aria-label="Skills">
+      <div class="container">
+        <div class="skills-inner">
+          <div class="skills-left">
+            <p class="section-label reveal">My Toolkit</p>
+            <h2 class="section-heading reveal">Tools I work<br/>with daily.</h2>
+            <p class="skills-sub reveal">I'm constantly expanding my toolkit — always curious, always learning something new.</p>
           </div>
-          <div class="skill-card fade-in">
-            <div class="skill-card__icon">
-              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 4h18v2H3V4Zm0 7h18v2H3v-2Zm0 7h18v2H3v-2Z" fill="currentColor"/></svg>
+          <div class="skills-right reveal">
+            <div class="skills-grid" role="list" aria-label="Skills list">
+              <span class="skill-tag" role="listitem">Figma</span>
+              <span class="skill-tag" role="listitem">After Effects</span>
+              <span class="skill-tag" role="listitem">Photoshop</span>
+              <span class="skill-tag" role="listitem">Illustrator</span>
+              <span class="skill-tag" role="listitem">Blender</span>
+              <span class="skill-tag featured" role="listitem">HTML / CSS</span>
+              <span class="skill-tag" role="listitem">Premiere Pro</span>
             </div>
-            <span class="skill-card__name">After Effects</span>
-            <span class="skill-card__level">Motion Graphics</span>
-          </div>
-          <div class="skill-card fade-in">
-            <div class="skill-card__icon">
-              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="18" height="18" rx="2" fill="currentColor" opacity=".2"/><path d="M8 12h8M12 8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            </div>
-            <span class="skill-card__name">Photoshop</span>
-            <span class="skill-card__level">Photo Editing</span>
-          </div>
-          <div class="skill-card fade-in">
-            <div class="skill-card__icon">
-              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L2 7l10 5 10-5-10-5ZM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </div>
-            <span class="skill-card__name">Illustrator</span>
-            <span class="skill-card__level">Vector Design</span>
-          </div>
-          <div class="skill-card fade-in">
-            <div class="skill-card__icon">
-              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" stroke="currentColor" stroke-width="2"/></svg>
-            </div>
-            <span class="skill-card__name">Blender</span>
-            <span class="skill-card__level">3D & Animation</span>
-          </div>
-          <div class="skill-card fade-in">
-            <div class="skill-card__icon">
-              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16 18L22 12L16 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 6L2 12L8 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </div>
-            <span class="skill-card__name">HTML / CSS</span>
-            <span class="skill-card__level">Web Frontend</span>
-          </div>
-          <div class="skill-card fade-in">
-            <div class="skill-card__icon">
-              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><polygon points="23 7 16 12 23 17 23 7" fill="currentColor" opacity=".4"/><rect x="1" y="5" width="15" height="14" rx="2" fill="currentColor" opacity=".6"/></svg>
-            </div>
-            <span class="skill-card__name">Premiere Pro</span>
-            <span class="skill-card__level">Video Editing</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- CONTACT -->
-    <section class="contact section" id="contact">
+    <!-- ===================== CONTACT ===================== -->
+    <section class="contact section" id="contact" aria-label="Contact">
       <div class="container">
-        <div class="contact__inner fade-in">
-          <div class="section__label">Contact</div>
-          <h2 class="section__heading">Let's create something <em>together</em></h2>
-          <p class="contact__text">I'm always open to new projects, collaborations, and opportunities. Reach out and let's chat.</p>
+        <div class="contact-inner">
+          <p class="section-label reveal">Let's Connect</p>
+          <h2 class="contact-heading reveal">Got a project in<br/>mind? Let's talk.</h2>
+          <p class="contact-sub reveal">I'm open to freelance projects, collaborations, and new opportunities.</p>
 
-          <a href="mailto:alex@example.com" class="contact__email">alex@example.com</a>
+          <div class="contact-links reveal">
+            <a href="mailto:alex@example.com" class="contact-email">alex@example.com</a>
+          </div>
 
-          <div class="contact__socials">
-            <a href="#" class="social-link" aria-label="Behance">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 7h-7V5h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14H15.97c.13 3.211 3.483 3.312 4.588 2.029H23.726zm-7.726-3h3.578c-.108-1.576-.855-2.002-1.809-2.002-.98 0-1.7.586-1.769 2.002zM9.547 11.791c.639-.15 3.229-.73 3.229-4.127C12.776 3.817 10.48 3 7.765 3H0v18h8.161c4.189 0 5.252-2.888 5.252-4.795 0-2.497-1.57-4.048-3.866-4.414zM2.44 5.404H7.3c.98 0 2.221.199 2.221 1.93 0 1.52-1.005 2.044-2.407 2.044H2.44V5.404zm0 10.19v-4.32h4.896c1.657 0 2.663.626 2.663 2.247 0 1.626-1.107 2.073-2.663 2.073H2.44z"/></svg>
+          <div class="social-links reveal" role="list" aria-label="Social media links">
+            <a href="#" class="social-btn" role="listitem" aria-label="Behance profile">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 7h-7v-2h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.051-1.964-5.051-5.12 0-3.073 1.872-5.17 5.019-5.17 3.105 0 4.77 1.873 5.12 4.674.03.308.04.636.04.94h-7.65c.031 2.104 1.27 2.763 2.732 2.763 1.352 0 2.071-.713 2.371-1.488h2.521zm-5.073-6.518c-1.318 0-2.219.748-2.451 2.24h4.643c-.088-1.447-.793-2.24-2.192-2.24zM0 17.5h3.631l.857-2.5H8.5l.857 2.5H13L8.5 4.5 0 17.5zm5.43-4.5l1.07-3.117L7.57 13H5.43z"/></svg>
               Behance
             </a>
-            <a href="#" class="social-link" aria-label="LinkedIn">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            <a href="#" class="social-btn" role="listitem" aria-label="LinkedIn profile">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
               LinkedIn
             </a>
-            <a href="#" class="social-link" aria-label="Instagram">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+            <a href="#" class="social-btn" role="listitem" aria-label="Instagram profile">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
               Instagram
             </a>
           </div>
@@ -278,14 +274,12 @@
 
   </main>
 
-  <!-- FOOTER -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer__inner">
-        <span class="footer__logo">AR</span>
-        <p class="footer__copy">© 2025 Alex Rivera. All rights reserved.</p>
-        <p class="footer__made">Made with ♥ & caffeine</p>
-      </div>
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer" role="contentinfo">
+    <div class="container footer-inner">
+      <span class="footer-logo">AR</span>
+      <p class="footer-copy">© 2025 Alex Rivera. All rights reserved.</p>
+      <p class="footer-made">Made with care &amp; coffee ✦</p>
     </div>
   </footer>
 
